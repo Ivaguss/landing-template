@@ -1,0 +1,14 @@
+# Деплой конкретного лендинга, СДЕЛАННОГО ИЗ ЭТОГО ШАБЛОНА, на Render.
+# Сам шаблон деплоить не нужно — это заготовка, а не боевой сайт.
+# 1) Создать репозиторий клиента через "Use this template" на GitHub.
+# 2) На Render → New → Blueprint → выбрать репозиторий клиента.
+services:
+  - type: web
+    name: landing
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: NODE_VERSION
+        value: "20"

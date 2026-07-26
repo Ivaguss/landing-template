@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>[НАЗВАНИЕ КОМПАНИИ] — [короткий оффер]</title>
+<meta name="description" content="[Описание для поисковиков и превью в мессенджерах — 1-2 предложения о том, чем полезен продукт/услуга.]">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='44' fill='%23141110'/%3E%3Ccircle cx='50' cy='50' r='44' fill='none' stroke='%23d97b3f' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  /* ============================================================
+     ТОЧКИ НАСТРОЙКИ ПОД НОВОГО КЛИЕНТА
+     Меняете значения здесь — весь остальной CSS ссылается на переменные,
+     руками ничего искать по файлу не нужно.
+     ============================================================ */
+  :root {
+    --bg: #141110;          /* фон страницы */
+    --surface: #1d1815;     /* карточки / приподнятые блоки */
+    --surface-2: #241e19;   /* карточки повыше уровнем (напр. акцентный тариф) */
+    --ink: #f4ece1;         /* основной текст на тёмном фоне */
+    --ink-soft: #cdbfad;    /* второстепенный текст */
+    --ink-mute: #8f8272;    /* подписи, лейблы, метаданные */
+    --accent: #d97b3f;      /* акцентный цвет — главный рычаг ребрендинга */
+    --accent-dark: #b35f2b;
+    --line: #33291f;        /* тонкие разделители */
+    --radius: 6px;
+
+    --font-display: 'Fraunces', Georgia, serif;   /* заголовки */
+    --font-body: 'Inter', -apple-system, sans-serif; /* текст */
+    --font-mono: 'IBM Plex Mono', ui-monospace, monospace; /* лейблы, цифры, данные */
+  }
+
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+  }
+  body {
+    font-family: var(--font-body);
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  .serif { font-family: var(--font-display); }
+  .mono { font-family: var(--font-mono); }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 32px; }
+  @media (max-width: 640px) { .wrap { padding: 0 20px; } }
+  section { padding: 96px 0; }
+
+  /* ---------- header ---------- */
+  header {
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 32px;
+    max-width: 1160px;
+    margin: 0 auto;
+  }
+  .brand {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 21px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .brand .dot { color: var(--accent); }
+  .nav-links { display: flex; gap: 30px; font-size: 14px; font-weight: 500; }
+  .nav-links a { text-decoration: none; opacity: 0.75; transition: opacity 0.2s ease; }
+  .nav-links a:hover { opacity: 1; }
+  .nav-cta {
+    background: var(--accent);
+    color: var(--bg);
+    padding: 9px 18px;
+    border-radius: var(--radius);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.2s ease;
+  }
+  .nav-cta:hover { background: var(--accent-dark); }
+  @media (max-width: 720px) {
+    .nav-links { display: none; }
+  }
+
+  /* ---------- hero ---------- */
+  .hero {
+    padding: 96px 0 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 900px 500px at 85% -10%, rgba(217,123,63,0.14), transparent 60%);
+    pointer-events: none;
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid var(--accent-dark);
+    background: rgba(217,123,63,0.08);
+    padding: 6px 12px;
+    border-radius: 999px;
+    margin-bottom: 24px;
+  }
+  .eyebrow::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .hero h1 {
+    font-size: clamp(34px, 5vw, 56px);
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    max-width: 18ch;
+    margin-bottom: 22px;
+    position: relative;
+  }
+  .hero h1 em { font-style: italic; font-weight: 500; color: var(--accent); }
+  .hero p.lead { font-size: 17px; color: var(--ink-soft); max-width: 52ch; margin-bottom: 34px; position: relative; }
+  .hero-actions { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; margin-bottom: 56px; position: relative; }
+  .btn-primary {
+    background: var(--accent);
+    color: var(--bg);
+    border: none;
+    padding: 15px 26px;
+    border-radius: var(--radius);
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.2s ease, transform 0.15s ease;
+  }
+  .btn-primary:hover { background: var(--accent-dark); transform: translateY(-1px); }
+  .btn-ghost-link {
+    font-size: 14px;
+    font-weight: 500;
+    opacity: 0.75;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: var(--line);
+  }
+  .btn-ghost-link:hover { opacity: 1; }
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    gap: 40px;
+    border-top: 1px solid var(--line);
+    padding-top: 28px;
+    position: relative;
+  }
+  .hero-stats .stat .num { font-family: var(--font-display); font-size: 30px; font-weight: 600; color: var(--ink); }
+  .hero-stats .stat .lbl { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-mute); margin-top: 4px; }
+  @media (max-width: 560px) { .hero-stats { grid-template-columns: 1fr; gap: 18px; } }
+
+  /* ---------- section shell ---------- */
+  .section-head { max-width: 620px; margin-bottom: 52px; }
+  .section-head .eyebrow-2 {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+    display: block;
+  }
+  .section-head h2 { font-family: var(--font-display); font-size: clamp(26px, 3.2vw, 36px); font-weight: 600; line-height: 1.1; margin-bottom: 12px; }
+  .section-head p { color: var(--ink-soft); font-size: 15px; max-width: 52ch; }
+
+  /* ---------- pricing / услуги ---------- */
+  .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  @media (max-width: 900px) { .plans { grid-template-columns: 1fr; } }
+  .plan {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+  }
+  .plan.featured { background: var(--surface-2); border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .plan-tag { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-mute); margin-bottom: 10px; }
+  .plan-name { font-family: var(--font-display); font-size: 20px; font-weight: 600; margin-bottom: 12px; }
+  .plan-price { font-family: var(--font-display); font-size: 30px; font-weight: 600; margin-bottom: 4px; }
+  .plan-price span { font-family: var(--font-body); font-size: 13px; font-weight: 500; color: var(--ink-mute); }
+  .plan-desc { font-size: 13.5px; color: var(--ink-soft); margin-bottom: 18px; }
+  .plan-feats { list-style: none; font-size: 13.5px; margin-bottom: 24px; flex-grow: 1; }
+  .plan-feats li { padding: 7px 0; border-top: 1px dashed var(--line); }
+  .plan-feats li:first-child { border-top: none; }
+  .plan-select {
+    width: 100%;
+    padding: 12px;
+    border-radius: var(--radius);
+    border: 1px solid var(--accent);
+    background: transparent;
+    color: var(--accent);
+    font-weight: 600;
+    font-size: 14px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .plan.featured .plan-select { background: var(--accent); color: var(--bg); }
+  .plan-select:hover { background: var(--accent); color: var(--bg); }
+
+  /* ---------- process ---------- */
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 1px solid var(--line); }
+  .step { padding: 26px 22px 0 0; border-right: 1px solid var(--line); }
+  .step:last-child { border-right: none; }
+  .step .num { font-family: var(--font-mono); font-size: 13px; color: var(--accent); font-weight: 600; margin-bottom: 12px; display: block; }
+  .step h3 { font-family: var(--font-display); font-size: 18px; font-weight: 600; margin-bottom: 8px; }
+  .step p { font-size: 13.5px; color: var(--ink-soft); padding-right: 8px; }
+  @media (max-width: 900px) {
+    .steps { grid-template-columns: 1fr 1fr; }
+    .step { border-right: none; border-bottom: 1px solid var(--line); padding-bottom: 22px; margin-bottom: 4px; }
+    .step:nth-child(odd) { border-right: 1px solid var(--line); padding-right: 18px; }
+  }
+  @media (max-width: 560px) {
+    .steps { grid-template-columns: 1fr; }
+    .step:nth-child(odd) { border-right: none; }
+  }
+
+  /* ---------- testimonials ---------- */
+  .testimonials { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  @media (max-width: 900px) { .testimonials { grid-template-columns: 1fr; } }
+  .quote { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 26px; }
+  .quote p { font-size: 14.5px; color: var(--ink-soft); margin-bottom: 18px; }
+  .quote .who { font-size: 13.5px; }
+  .quote .who b { color: var(--ink); }
+  .quote .who span { color: var(--ink-mute); display: block; font-size: 12px; margin-top: 2px; }
+
+  /* ---------- faq ---------- */
+  .faq { max-width: 760px; }
+  .faq-item { border-bottom: 1px solid var(--line); }
+  .faq-q {
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: none;
+    padding: 20px 0;
+    font-family: var(--font-display);
+    font-size: 16.5px;
+    font-weight: 600;
+    color: var(--ink);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    gap: 16px;
+  }
+  .faq-q .plus { font-family: var(--font-mono); font-size: 18px; color: var(--accent); transition: transform 0.25s ease; flex-shrink: 0; }
+  .faq-item.open .faq-q .plus { transform: rotate(45deg); }
+  .faq-a { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 0.28s ease, opacity 0.28s ease; }
+  .faq-item.open .faq-a { grid-template-rows: 1fr; opacity: 1; }
+  .faq-a > div { overflow: hidden; }
+  .faq-a p { font-size: 14px; color: var(--ink-soft); padding-bottom: 22px; max-width: 60ch; }
+
+  /* ---------- contact ---------- */
+  .contact-shell { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+  @media (max-width: 900px) { .contact-grid { grid-template-columns: 1fr; } }
+  .contact-list { list-style: none; margin-top: 24px; }
+  .contact-list li { display: flex; justify-content: space-between; padding: 14px 0; border-top: 1px dashed var(--line); font-size: 14.5px; }
+  .contact-list li:first-child { border-top: none; }
+  .contact-list .l { color: var(--ink-mute); font-family: var(--font-mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.06em; }
+  .contact-list .v { text-decoration: none; color: var(--accent); font-weight: 600; }
+
+  .contact-form { background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 26px; }
+  .contact-form h3 { font-family: var(--font-display); font-size: 19px; margin-bottom: 4px; }
+  .contact-form .sub { font-size: 13px; color: var(--ink-mute); margin-bottom: 20px; }
+  .fg { margin-bottom: 14px; display: flex; flex-direction: column; gap: 6px; }
+  .fg label { font-size: 12px; font-weight: 600; color: var(--ink-soft); text-transform: uppercase; letter-spacing: 0.04em; }
+  .fg input, .fg textarea, .fg select {
+    border: 1px solid var(--line);
+    background: var(--bg);
+    border-radius: var(--radius);
+    padding: 11px 12px;
+    font-size: 14px;
+    font-family: inherit;
+    color: var(--ink);
+  }
+  .fg textarea { resize: vertical; min-height: 80px; }
+  .form-submit {
+    width: 100%;
+    padding: 14px;
+    border-radius: var(--radius);
+    border: none;
+    background: var(--accent);
+    color: var(--bg);
+    font-weight: 700;
+    font-size: 15px;
+    font-family: inherit;
+    cursor: pointer;
+    margin-top: 4px;
+    transition: background 0.2s ease;
+  }
+  .form-submit:hover { background: var(--accent-dark); }
+  .form-note { font-size: 11.5px; color: var(--ink-mute); margin-top: 10px; text-align: center; }
+
+  /* ---------- footer ---------- */
+  footer { padding: 40px 0; }
+  .footer-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; font-size: 12.5px; color: var(--ink-mute); }
+  .footer-row .brand { font-size: 16px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="brand"><span class="dot">●</span> [ЛОГОТИП]</div>
+    <nav class="nav-links">
+      <a href="#services">Услуги</a>
+      <a href="#process">Как мы работаем</a>
+      <a href="#faq">Вопросы</a>
+      <a href="#contact">Контакты</a>
+    </nav>
+    <a class="nav-cta" href="#contact">[Обсудить проект]</a>
+  </div>
+</header>
+
+<!-- HERO — главный оффер в одну мысль. Замените заголовок, подзаголовок и статы. -->
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">[Ниша] · [условие / гарантия]</span>
+    <h1 class="serif">[Заголовок оффера] — <em>[ключевая выгода]</em></h1>
+    <p class="lead">[Один-два предложения о том, что вы делаете и почему это решает проблему клиента. Конкретика важнее красивых слов.]</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">[Обсудить проект →]</button>
+      <a class="btn-ghost-link" href="#services">[Посмотреть услуги и цены →]</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="num serif">[5+]</div><div class="lbl mono">[лет на рынке]</div></div>
+      <div class="stat"><div class="num serif">[120+]</div><div class="lbl mono">[выполненных проектов]</div></div>
+      <div class="stat"><div class="num serif">[98%]</div><div class="lbl mono">[довольных клиентов]</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- УСЛУГИ / ТАРИФЫ — 3 варианта. Средний — featured (визуально выделен). -->
+<section id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow-2 mono">Услуги и цены</span>
+      <h2 class="serif">[Заголовок секции услуг]</h2>
+      <p>[Например: указана базовая стоимость, финальная зависит от объёма задачи.]</p>
+    </div>
+    <div class="plans">
+      <div class="plan">
+        <div class="plan-tag mono">[01 / Старт]</div>
+        <div class="plan-name serif">[Название пакета 1]</div>
+        <div class="plan-price serif">от [XX XXX ₽]</div>
+        <p class="plan-desc">[Кому подходит и что входит — одно предложение.]</p>
+        <ul class="plan-feats">
+          <li>[Что включено 1]</li>
+          <li>[Что включено 2]</li>
+          <li>[Срок выполнения]</li>
+        </ul>
+        <button class="plan-select">[Выбрать]</button>
+      </div>
+      <div class="plan featured">
+        <div class="plan-tag mono">[02 / Популярное]</div>
+        <div class="plan-name serif">[Название пакета 2]</div>
+        <div class="plan-price serif">от [XX XXX ₽]</div>
+        <p class="plan-desc">[Кому подходит и что входит — одно предложение.]</p>
+        <ul class="plan-feats">
+          <li>[Что включено 1]</li>
+          <li>[Что включено 2]</li>
+          <li>[Что включено 3]</li>
+          <li>[Срок выполнения]</li>
+        </ul>
+        <button class="plan-select">[Выбрать]</button>
+      </div>
+      <div class="plan">
+        <div class="plan-tag mono">[03 / Под ключ]</div>
+        <div class="plan-name serif">[Название пакета 3]</div>
+        <div class="plan-price serif">от [XX XXX ₽]</div>
+        <p class="plan-desc">[Кому подходит и что входит — одно предложение.]</p>
+        <ul class="plan-feats">
+          <li>[Что включено 1]</li>
+          <li>[Что включено 2]</li>
+          <li>[Срок выполнения]</li>
+        </ul>
+        <button class="plan-select">[Выбрать]</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ПРОЦЕСС — реальная последовательность действий, поэтому нумерация оправдана. -->
+<section id="process" style="background: var(--surface);">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow-2 mono">Как мы работаем</span>
+      <h2 class="serif">[Заголовок секции процесса]</h2>
+      <p>[Например: от первого сообщения до результата — прозрачно, без сюрпризов.]</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <span class="num mono">01</span>
+        <h3 class="serif">[Шаг 1]</h3>
+        <p>[Что происходит на этом шаге.]</p>
+      </div>
+      <div class="step">
+        <span class="num mono">02</span>
+        <h3 class="serif">[Шаг 2]</h3>
+        <p>[Что происходит на этом шаге.]</p>
+      </div>
+      <div class="step">
+        <span class="num mono">03</span>
+        <h3 class="serif">[Шаг 3]</h3>
+        <p>[Что происходит на этом шаге.]</p>
+      </div>
+      <div class="step">
+        <span class="num mono">04</span>
+        <h3 class="serif">[Шаг 4]</h3>
+        <p>[Что происходит на этом шаге.]</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ОТЗЫВЫ — необязательная секция, удалите вместе с заголовком, если отзывов ещё нет. -->
+<section id="testimonials">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow-2 mono">Отзывы</span>
+      <h2 class="serif">[Что говорят клиенты]</h2>
+    </div>
+    <div class="testimonials">
+      <div class="quote">
+        <p>«[Цитата клиента о результате работы — конкретная, без общих слов.]»</p>
+        <div class="who"><b>[Имя]</b><span>[Компания / роль]</span></div>
+      </div>
+      <div class="quote">
+        <p>«[Цитата клиента о результате работы — конкретная, без общих слов.]»</p>
+        <div class="who"><b>[Имя]</b><span>[Компания / роль]</span></div>
+      </div>
+      <div class="quote">
+        <p>«[Цитата клиента о результате работы — конкретная, без общих слов.]»</p>
+        <div class="who"><b>[Имя]</b><span>[Компания / роль]</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ — снимает типовые возражения перед покупкой. -->
+<section id="faq" style="background: var(--surface);">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow-2 mono">Частые вопросы</span>
+      <h2 class="serif">[Заголовок FAQ]</h2>
+    </div>
+    <div class="faq">
+      <div class="faq-item">
+        <button class="faq-q">[Вопрос 1]?<span class="plus">+</span></button>
+        <div class="faq-a"><div><p>[Ответ 1.]</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">[Вопрос 2]?<span class="plus">+</span></button>
+        <div class="faq-a"><div><p>[Ответ 2.]</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">[Вопрос 3]?<span class="plus">+</span></button>
+        <div class="faq-a"><div><p>[Ответ 3.]</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">[Вопрос 4]?<span class="plus">+</span></button>
+        <div class="faq-a"><div><p>[Ответ 4.]</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- КОНТАКТЫ — форма ничего никуда не отправляет (см. README: нужен бэкенд/сервис вроде Formspree/Telegram-бота). -->
+<section id="contact" class="contact-shell">
+  <div class="wrap contact-grid">
+    <div>
+      <span class="eyebrow-2 mono">Свяжитесь</span>
+      <h2 class="serif">[Расскажите о вашей задаче]</h2>
+      <p style="color:var(--ink-soft); font-size:15px; max-width:48ch;">[Например: отвечаю в течение часа, первая консультация бесплатная.]</p>
+      <ul class="contact-list">
+        <li><span class="l">Telegram</span><a class="v" href="#" target="_blank">[@username]</a></li>
+        <li><span class="l">WhatsApp</span><a class="v" href="#" target="_blank">[+7 ...]</a></li>
+        <li><span class="l">Email</span><a class="v" href="#">[mail@example.com]</a></li>
+      </ul>
+    </div>
+    <form class="contact-form" onsubmit="event.preventDefault(); alert('Демо-форма: подключите Formspree, Telegram-бота или свой бэкенд для реальной отправки.');">
+      <h3 class="serif">[Заявка]</h3>
+      <div class="sub">[Заполните за минуту — свяжусь с расчётом.]</div>
+      <div class="fg"><label>Имя</label><input type="text" required></div>
+      <div class="fg"><label>Telegram или телефон</label><input type="text" required></div>
+      <div class="fg"><label>Коротко о задаче</label><textarea></textarea></div>
+      <button class="form-submit" type="submit">[Отправить заявку →]</button>
+      <p class="form-note">Демо-форма: реальная отправка не настроена</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-row">
+    <span class="brand serif">[ЛОГОТИП]</span>
+    <span>© [ГОД] · [НАЗВАНИЕ КОМПАНИИ]</span>
+  </div>
+</footer>
+
+<script>
+  // FAQ аккордеон
+  document.querySelectorAll('.faq-item').forEach(item => {
+    item.querySelector('.faq-q').addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+</script>
+
+</body>
+</html>
